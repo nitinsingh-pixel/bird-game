@@ -18,22 +18,20 @@ setInterval(() => {
 document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
         birdTop = birdTop - 60;
+        console.log(e)
     }
 })
-game.addEventListener('touchstart', (e) => {
-   
-    if (e.target === pauseBtn) {
-          e.preventDefault();
-        birdTop = birdTop - 60;
-    }
+document.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+     birdTop = birdTop - 60;
+}, { passive: false });
+
+ 
+document.addEventListener('click', (e) => {
+    birdTop = birdTop - 60;
+    
 });
 
-
-game.addEventListener('click', (e) => {
-    if (e.target === pauseBtn){
-        birdTop = birdTop - 60;
-    }
-});
 
 function createPipe() {
     const pipeTop = document.createElement('div');
@@ -68,7 +66,7 @@ function createPipe() {
         let birdRect = bird.getBoundingClientRect();
         let topRect = pipeTop.getBoundingClientRect();
         let bottomRect = pipeBottom.getBoundingClientRect();
-        console.log(birdRect)
+       
         if (
             birdRect.right > topRect.left + 15 &&
             birdRect.left < topRect.right &&
