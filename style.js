@@ -3,7 +3,7 @@ const game = document.querySelector('.background');
 
 
 let birdTop = 200;
-let gravity = 2.5;
+let gravity = 2.65;
 setInterval(() => {
     if (isGameOver) return
     birdTop += gravity;
