@@ -8,7 +8,7 @@ setInterval(() => {
     if (isGameOver) return
     birdTop += gravity;
     bird.style.top = birdTop + 'px'
-    if(birdTop>game.clientHeight - 10   || birdTop<-90){
+    if (birdTop > game.clientHeight - 10 || birdTop < -90) {
         gameOver()
     }
 
@@ -20,6 +20,20 @@ document.addEventListener('keydown', (e) => {
         birdTop = birdTop - 60;
     }
 })
+game.addEventListener('touchstart', (e) => {
+   
+    if (e.target === pauseBtn) {
+          e.preventDefault();
+        birdTop = birdTop - 60;
+    }
+});
+
+
+game.addEventListener('click', (e) => {
+    if (e.target === pauseBtn){
+        birdTop = birdTop - 60;
+    }
+});
 
 function createPipe() {
     const pipeTop = document.createElement('div');
@@ -56,10 +70,10 @@ function createPipe() {
         let bottomRect = pipeBottom.getBoundingClientRect();
         console.log(birdRect)
         if (
-            birdRect.right > topRect.left +15 &&  
-            birdRect.left < topRect.right  &&  
-            (birdRect.top < topRect.bottom - 25||  
-             birdRect.bottom > bottomRect.top + 25) 
+            birdRect.right > topRect.left + 15 &&
+            birdRect.left < topRect.right &&
+            (birdRect.top < topRect.bottom - 25 ||
+                birdRect.bottom > bottomRect.top + 25)
         ) {
             gameOver()
             clearInterval(move)
@@ -79,10 +93,10 @@ createPipe()
 
 setInterval(createPipe, 3000)
 let isGameOver = false
-function gameOver(){
-    if(isGameOver)return
+function gameOver() {
+    if (isGameOver) return
     isGameOver = true
-            alert("Game Over!");
+    alert("Game Over!");
 
     location.reload();
 }
